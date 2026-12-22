@@ -39,6 +39,7 @@ void ajouter_regle(Regles *R, char gauche, char *droite, int longueur) {
 // Initialiser un ensemble
 void initialiser_ensemble(Ensemble *e) {
     e->taille = 0;
+    e->contient_epsilon = 0;
 }
 
 // Ajouter un symbole à un ensemble
