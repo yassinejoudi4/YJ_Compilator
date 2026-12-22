@@ -24,6 +24,7 @@ typedef struct {
 typedef struct {
     char symboles[MAX_TERMINAUX];
     int taille;
+    int contient_epsilon;
 } Ensemble;
 
 // Table d'analyse LL(1)
