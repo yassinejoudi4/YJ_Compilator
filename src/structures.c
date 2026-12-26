@@ -10,12 +10,28 @@ void initialiser_grammaire(Grammaire *g) {
 
 // Ajouter un non-terminal
 void ajouter_non_terminal(NonTerminaux *V, char symbole) {
+
+    // Vérifier si le non-terminal existe déjà
+    for (int i = 0; i < V->taille; i++) {
+        if (V->symboles[i] == symbole) {
+            return;
+        }
+    }
+
+    // Ajouter uniquement s'il n'existe pas
     V->symboles[V->taille] = symbole;
     V->taille++;
 }
 
 // Ajouter un terminal
 void ajouter_terminal(Terminaux *Sigma, char symbole) {
+
+    for (int i = 0; i < Sigma->taille; i++) {
+        if (Sigma->symboles[i] == symbole) {
+            return;
+        }
+    }
+
     Sigma->symboles[Sigma->taille] = symbole;
     Sigma->taille++;
 }

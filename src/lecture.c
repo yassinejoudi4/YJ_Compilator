@@ -45,8 +45,6 @@ int lire_grammaire(char *nom_fichier, Grammaire *g) {
         for (int i = 0; i < longueur; i++) {
 
             if (droite[i] == '$') {
-
-                ajouter_non_terminal(&g->V, droite[i + 1]);
                 i++;
 
             } else {

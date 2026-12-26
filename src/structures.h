@@ -1,4 +1,3 @@
-
 #ifndef STRUCTURES_H
 #define STRUCTURES_H
 
@@ -7,6 +6,18 @@
 #define MAX_REGLES 50
 #define MAX_PRODUCTION 256
 
+// Ensemble des non-terminaux
+typedef struct {
+    char symboles[MAX_NON_TERMINAUX];
+    int taille;
+} NonTerminaux;
+
+// Ensemble des terminaux
+typedef struct {
+    char symboles[MAX_TERMINAUX];
+    int taille;
+} Terminaux;
+
 // Représentation d'une règle A -> production
 typedef struct {
     char gauche;
@@ -14,10 +25,18 @@ typedef struct {
     int longueur;
 } Regle;
 
-// Ensemble de règles de la grammaire
+// Ensemble de règles
 typedef struct {
     Regle regles[MAX_REGLES];
     int nb_regles;
+} Regles;
+
+// Représentation d'une grammaire G = (V, Sigma, R, S)
+typedef struct {
+    NonTerminaux V;
+    Terminaux Sigma;
+    Regles R;
+    char S;
 } Grammaire;
 
 // Ensemble de symboles
@@ -36,5 +55,22 @@ typedef struct {
     int nb_non_terminaux;
     int nb_terminaux;
 } TableLL1;
+
+
+// Déclarations des fonctions de structures.c
+
+void initialiser_grammaire(Grammaire *g);
+
+void ajouter_non_terminal(NonTerminaux *V, char symbole);
+
+void ajouter_terminal(Terminaux *Sigma, char symbole);
+
+void ajouter_regle(Regles *R, char gauche, char *droite, int longueur);
+
+void initialiser_ensemble(Ensemble *e);
+
+void ajouter_symbole(Ensemble *e, char symbole);
+
+int appartient(Ensemble *e, char symbole);
 
 #endif
